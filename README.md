@@ -479,8 +479,8 @@ These are near the top of the file, after the port list:
 | Setting | Value | Meaning |
 |---|---|---|
 | `UDP_PORTS` | `(53, 161)` | UDP ports to scan by default |
-| `TIMEOUT` | `1` | Seconds to wait for a connection or a reply |
-| `TRIES` | `5` | How many times to contact a port that does not answer |
+| `TIMEOUT` | `1.5` | Seconds to wait for a connection or a reply |
+| `TRIES` | `2` | How many times to contact a port that does not answer |
 
 Most of the scan time is spent waiting for ports that do not answer. As a rough guide:
 
@@ -488,7 +488,9 @@ Most of the scan time is spent waiting for ports that do not answer. As a rough 
 seconds = addresses x ports / threads x TIMEOUT x TRIES
 ```
 
-A port that does not answer always takes at least 5 seconds (1 second x 5 tries), even in a small scan. More tries can find more servers on an unreliable network, but the scan takes longer.
+A port that does not answer always takes at least 3 seconds (1.5 seconds x 2 tries), even in a small scan. More tries can find more servers on an unreliable network, but the scan takes longer.
+
+Keep `TIMEOUT` above 1 on Windows, which takes about 1 second to report a refused connection. With a shorter `TIMEOUT`, a closed port looks like one that does not answer, so it is tried again for no reason.
 
 ## Limitations
 

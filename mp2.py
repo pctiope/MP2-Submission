@@ -90,8 +90,9 @@ TOP_PORTS = (
 )
 UDP_PORTS = (53, 161)  # DNS and SNMP
 
-TIMEOUT = 1  # seconds to wait for a connection or a reply
-TRIES = 5  # how many times to contact a port that does not answer
+# Keep TIMEOUT above 1: Windows takes about 1 second to report a refused connection.
+TIMEOUT = 1.5  # seconds to wait for a connection or a reply
+TRIES = 2  # how many times to contact a port that does not answer
 HTTP_PORTS = {80, 8000, 8008, 8080, 8081, 8082, 8088, 8090, 8180, 8888, 9000}
 
 SYS_DESCR = bytes.fromhex("2b 06 01 02 01 01 01 00")  # SNMP ID of the system description
